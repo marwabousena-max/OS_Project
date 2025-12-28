@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disk Scheduling Algorithms Simulation</title>
+    <link rel="stylesheet" href="sheet2.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Disk Scheduling Algorithms Simulation</h1>
+        <!-- <p class="subtitle">Simulate and compare different disk scheduling algorithms</p> -->
+
+        <!-- <div class="info-box">
+            <strong>How to use:</strong> Enter disk requests, initial head position, and disk size. Select an algorithm and click "Run Simulation" to see how it optimizes seek time.
+        </div> -->
+
+        <div class="controls">
+            <div class="control-group">
+                <div class="input-group">
+                    <label for="requests">Disk Requests:</label>
+                    <input type="text" id="requests" placeholder="e.g., 98, 183, 37, 122, 14, 124, 65, 67" value="98, 183, 37, 122, 14, 124, 65, 67">
+                </div>
+
+                <div class="input-group">
+                    <label for="initialHead">Head Position:</label>
+                    <input type="number" id="initialHead" value="53" min="0">
+                </div>
+
+                <div class="input-group">
+                    <label for="diskSize">Disk Size (cylinders):</label>
+                    <input type="number" id="diskSize" value="200" min="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="algorithm">Scheduling Algorithm:</label>
+                    <select id="algorithm">
+                        <option value="fcfs">FCFS (First Come First Serve)</option>
+                        <option value="sstf">SSTF (Shortest Seek Time First)</option>
+                        <option value="scan">SCAN (Elevator)</option>
+                        <option value="cscan">C-SCAN (Circular SCAN)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <div class="input-group" id="direction-group">
+                    <label for="direction">Initial Direction (for SCAN/C-SCAN):</label>
+                    <select id="direction">
+                        <option value="right">Right (Increasing)</option>
+                        <option value="left">Left (Decreasing)</option>
+                     </select>
+                </div>
+
+            </div>
+
+            <div class="button-group">
+                <button onclick="runSimulation()">Run Simulation</button> 
+                <button onclick="generateRandomRequests()" class="secondary-btn">Generate Random Requests</button>
+                <!-- <button onclick="compareAll()" class="secondary-btn">Compare All Algorithms</button>  -->
+                <button onclick="resetSimulation()" class="third-btn">Reset</button>
+            </div>
+        </div>
+
+        <div class="visualization">
+            <h2>Visualization</h2>
+            <canvas id="canvas"></canvas>
+        </div>
+
+        <div class="results" id="results">
+            <!-- Results will be populated here -->
+        </div>
+
+        <div class="sequence" id="sequenceContainer" style="display: none;">
+            <h3>Execution Sequence</h3>
+            <div class="sequence-list" id="sequenceList"></div>
+        </div>
+
+        <div class="comparison-table" id="comparisonTable" style="display: none;">
+            <h3>Algorithm Comparison</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Algorithm</th>
+                        <th>Total Seek Time</th>
+                        <th>Average Seek Time</th>
+                        <th>Total Head Movement</th>
+                    </tr>
+                </thead>
+                <tbody id="comparisonBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="sheet3.js"></script>
+    <script>
+        
+        const algorithmSelect = document.getElementById("algorithm");
+        const directionGroup = document.getElementById("direction-group");
+
+        algorithmSelect.addEventListener("change", () => {
+        const algo = algorithmSelect.value;
+        if (algo === "scan" || algo === "cscan") {
+            directionGroup.style.display = "flex";
+        } else {
+            directionGroup.style.display = "none";
+        }
+});
+
+        window.addEventListener("DOMContentLoaded", () => {
+        const event = new Event('change');
+        algorithmSelect.dispatchEvent(event);
+});
+
+    </script>
+</body>
+</html>
